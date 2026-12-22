@@ -6,6 +6,19 @@
     <title>Eden Danielsen-Jensen | BYU Mathematics</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#002E5D">
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
     <style>
     :root {
         --byu-navy: #002E5D;
@@ -20,18 +33,7 @@
         color: #333;
         background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%);
     }
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
-        };
-    </script>
     
-    <script defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
-    </script>
     /* Tab Page Visibility Fix */
     .page {
         display: none;
