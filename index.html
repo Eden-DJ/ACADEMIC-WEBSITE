@@ -1563,7 +1563,32 @@ nav button.active {
     }
 
 }
+/* Wider section-jump navigation on desktop */
 
+@media (min-width: 701px) {
+
+    #teaching .section-jump {
+        width: min(1250px, calc(100vw - 48px));
+        max-width: none;
+        box-sizing: border-box;
+
+        margin-left: 50%;
+        margin-right: 0;
+        transform: translateX(-50%);
+    }
+
+    #teaching .section-jump-links {
+        flex-wrap: nowrap;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    #teaching .section-jump-button {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+}
 
 
 
