@@ -947,6 +947,123 @@ nav button.active {
     }
 
 }
+
+        /* =========================================
+   TEACHING & RESEARCH SNAPSHOT CARDS
+========================================= */
+
+.snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+    align-items: stretch;
+}
+
+.snapshot-card {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid #DCE5E3;
+    border-top: 4px solid var(--outback-gold);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(20, 38, 61, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.snapshot-card h3 {
+    color: var(--byu-navy);
+    font-size: 1.3rem;
+    margin: 0 0 18px;
+}
+
+.snapshot-content p,
+.snapshot-content ul {
+    color: var(--charcoal);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.snapshot-content ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.snapshot-content li {
+    margin-bottom: 5px;
+}
+
+.snapshot-content li::marker {
+    color: var(--outback-gold);
+}
+
+/* Bottom section of each card */
+
+.snapshot-footer {
+    border-top: 1px solid #DCE5E3;
+    padding-top: 16px;
+    margin-top: 22px;
+}
+
+/* Navigation links */
+
+.snapshot-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--coastal-teal);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.snapshot-link:hover {
+    color: var(--byu-navy);
+}
+
+/* Subtle card hover effect */
+
+@media (hover: hover) {
+    .snapshot-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(20, 38, 61, 0.09);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+    .snapshot-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .snapshot-card {
+        padding: 22px;
+    }
+
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snapshot-card {
+        transition: none;
+    }
+
+    .snapshot-card:hover {
+        transform: none;
+    }
+
+}
     </style>
 </head>
 <body>
@@ -1100,41 +1217,70 @@ nav button.active {
         </div>
 
         <!-- Research & Teaching Snapshots -->
-        <div class="two-col-grid">
+<div class="two-col-grid snapshot-grid">
 
-            <!-- Teaching Snapshot -->
-            <div class="feature-card">
-                <div>
-                    <h3>Teaching Snapshot</h3>
-                    <p style="color: #444; line-height: 1.6; font-size: 0.95rem;">
-                        I believe students learn mathematics most effectively when they understand <em>why</em> ideas work. My teaching emphasizes conceptual understanding, active learning, and visual problem-solving through guided lecture notes, collaborative reviews, and mathematical decision roadmaps.
-                    </p>
-                </div>
-                <div style="margin-top: 15px;">
-                    <button class="btn-link" onclick="showPage('teaching')" style="border:none; background:none; padding:0;">View Teaching Materials →</button>
-                </div>
-            </div>
+    <!-- Teaching Snapshot -->
+    <div class="feature-card snapshot-card">
 
-            <!-- Research Snapshot -->
-            <div class="feature-card">
-                <div>
-                    <h3>Research Snapshot</h3>
-                    <p style="color: #444; line-height: 1.6; font-size: 0.95rem;">
-                        My research lies in several complex variables and CR geometry, with particular focus on:
-                    </p>
-                    <ul style="color: #444; line-height: 1.6; font-size: 0.95rem; padding-left: 20px;">
-                        <li>Proper holomorphic mappings</li>
-                        <li>CR mappings between spheres and hyperquadrics</li>
-                        <li>Invariant polynomial maps</li>
-                    </ul>
-                </div>
-                <div style="margin-top: 15px;">
-                    <button class="btn-link" onclick="showPage('research')" style="border:none; background:none; padding:0;">Learn More →</button>
-                </div>
-            </div>
+        <div class="snapshot-content">
+
+            <h3>Teaching Snapshot</h3>
+
+            <p>
+                I believe students learn mathematics most effectively
+                when they understand <em>why</em> ideas work.
+                My teaching emphasizes conceptual understanding,
+                active learning, and visual problem-solving through
+                guided lecture notes, collaborative reviews,
+                and mathematical decision roadmaps.
+            </p>
 
         </div>
 
+        <div class="snapshot-footer">
+
+            <button class="snapshot-link"
+                    onclick="showPage('teaching')">
+                View Teaching Materials →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Research Snapshot -->
+    <div class="feature-card snapshot-card">
+
+        <div class="snapshot-content">
+
+            <h3>Research Snapshot</h3>
+
+            <p>
+                My research lies in several complex variables
+                and CR geometry, with particular focus on:
+            </p>
+
+            <ul>
+                <li>Proper holomorphic mappings</li>
+                <li>CR mappings between spheres and hyperquadrics</li>
+                <li>Invariant polynomial maps</li>
+            </ul>
+
+        </div>
+
+        <div class="snapshot-footer">
+
+            <button class="snapshot-link"
+                    onclick="showPage('research')">
+                Explore Research →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
       <!-- Recent News -->
 <h3 class="home-section-title">Recent News</h3>
 <ul class="news-list">
