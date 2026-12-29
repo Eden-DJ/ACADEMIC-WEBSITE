@@ -931,6 +931,22 @@ nav button.active {
         margin: 0 auto;
     }
 }
+
+        /* Reposition homepage introduction on desktop */
+
+@media (min-width: 901px) {
+
+    .hero-text {
+        position: relative;
+        z-index: 2;
+        transform: translateX(clamp(40px, 7vw, 130px));
+    }
+
+    .hopf-container {
+        z-index: 1;
+    }
+
+}
     </style>
 </head>
 <body>
@@ -2865,9 +2881,9 @@ nav button.active {
     /* Visualization settings */
 
     const settings = {
-        opacity: 0.30,
+        opacity: 0.2,
         scale: 0.2,
-        rotationSpeed: 0.108,
+        rotationSpeed: 0.102,
         lineWidth: 0.94,
         fiberCount: 12,
         samples: 128
