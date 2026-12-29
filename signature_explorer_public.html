@@ -59,7 +59,7 @@ a{color:#376e6c}a:hover{text-decoration:none}
   <div class="se-checks">
     <label class="form-check"><input class="form-check-input" id="se-dots" type="checkbox" checked><span class="se-swatch se-sample"></span>Computed signatures</label>
     <label class="form-check"><input class="form-check-input" id="se-canonical" type="checkbox" checked>◇ Canonical map</label>
-    <label class="form-check"><input class="form-check-input" id="se-sphere" type="checkbox" checked><span class="se-swatch se-sphere"></span>Sphere maps (prior work)</label>
+    <label class="form-check"><input class="form-check-input" id="se-sphere" type="checkbox" checked><span class="se-swatch se-sphere"></span>Proven sphere-map signatures</label>
   </div>
   <div class="se-meta">
     <span class="text-small" id="se-count"></span>
@@ -158,7 +158,7 @@ add('text',{
     const found=g.points.some(v=>v[0]===a&&v[1]===b);
     let status=found?'Computed sample':'Not sampled in supplied plots';
     if(canonical.checked&&a===g.r+2&&b===0)status+=' · canonical map';
-    if(sphere.checked&&spherePrior(a,b,g.r))status+=' · sphere map (prior work)';
+    if(sphere.checked&&spherePrior(a,b,g.r))status+='; existence established by Brooks et al. (2022)';
     g.marker.setAttribute('cx',g.x(a));g.marker.setAttribute('cy',g.y(b));g.marker.setAttribute('visibility','visible');
     tip.replaceChildren();const strong=document.createElement('strong');strong.textContent='Signature ('+a+', '+b+') · Rank '+(a+b);tip.append(strong,document.createElement('br'),document.createTextNode(status));tip.hidden=false;
     const posX=g.x(a)*rect.width/svg.viewBox.baseVal.width,posY=g.y(b)*rect.height/svg.viewBox.baseVal.height;
