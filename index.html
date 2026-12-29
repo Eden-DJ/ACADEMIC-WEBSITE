@@ -1248,6 +1248,53 @@ nav button.active {
     }
 
 }
+
+        /* =========================================
+   SECTION-JUMP NAVIGATION
+========================================= */
+
+.section-jump {
+    margin: 25px 0 35px;
+    padding: 18px 0;
+    border-top: 1px solid #DCE5E3;
+    border-bottom: 1px solid #DCE5E3;
+    text-align: left;
+}
+
+.section-jump-label {
+    color: var(--byu-navy);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.section-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.section-jump-button {
+    background: #EAF2EF;
+    color: var(--coastal-teal);
+    border: 1px solid #D3E3DF;
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.section-jump-button:hover {
+    background: var(--coastal-teal);
+    color: var(--white);
+    border-color: var(--coastal-teal);
+}
     </style>
 </head>
 <body>
@@ -3638,5 +3685,106 @@ loadPageFromURL();
 
 })();
 </script>
+
+
+    <script>
+/* =========================================
+   AUTOMATIC SECTION-JUMP NAVIGATION
+========================================= */
+
+function createSectionNavigation() {
+
+    const pages = ['teaching', 'research', 'service'];
+
+    pages.forEach(pageId => {
+
+        const page = document.getElementById(pageId);
+
+        if (!page) return;
+
+        const container = page.querySelector('.container');
+
+        if (!container) return;
+
+        // Prevent duplicate menus
+        if (container.querySelector('.section-jump')) {
+            return;
+        }
+
+        // Find the main section headings
+        const headings = Array.from(
+            container.querySelectorAll(':scope > h3')
+        );
+
+        if (headings.length < 2) return;
+
+        // Create the section navigation container
+        const jumpMenu = document.createElement('div');
+        jumpMenu.className = 'section-jump';
+
+        const label = document.createElement('div');
+        label.className = 'section-jump-label';
+        label.textContent = 'On this page';
+
+        const links = document.createElement('div');
+        links.className = 'section-jump-links';
+
+        links.setAttribute('role', 'group');
+        links.setAttribute('aria-label', 'On this page');
+
+        // Skip the initial page heading
+        headings.slice(1).forEach(heading => {
+
+            const button = document.createElement('button');
+
+            button.className = 'section-jump-button';
+            button.type = 'button';
+            button.textContent = heading.textContent.trim();
+
+            button.addEventListener('click', () => {
+
+                // Account for the sticky website header
+                const header =
+                    document.querySelector('.site-header');
+
+                const headerHeight =
+                    header ? header.offsetHeight : 0;
+
+                const position =
+                    heading.getBoundingClientRect().top
+                    + window.scrollY
+                    - headerHeight
+                    - 20;
+
+                window.scrollTo({
+                    top: position,
+                    behavior: window.matchMedia(
+                        '(prefers-reduced-motion: reduce)'
+                    ).matches ? 'auto' : 'smooth'
+                });
+
+            });
+
+            links.appendChild(button);
+
+        });
+
+        jumpMenu.appendChild(label);
+        jumpMenu.appendChild(links);
+
+        // Insert after the introduction and before
+        // the first main content section
+        headings[1].before(jumpMenu);
+
+    });
+
+}
+
+// Generate the navigation menus
+createSectionNavigation();
+
+</script>
+
+    
 </body>
 </html>
