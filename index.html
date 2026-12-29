@@ -1550,7 +1550,33 @@ nav button.active {
 #teaching .template-card {
     grid-column: 1 / -1;
 }
+/* Three-column activity resource layout */
 
+#teaching .pdf-grid.three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 950px) {
+
+    #teaching .pdf-grid.three-columns {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 
 
 
@@ -1933,34 +1959,71 @@ nav button.active {
                 </figcaption>
             </figure>
 
-            <!-- Heads Up Materials -->
-            <div class="pdf-actions"
-                 style="margin-top: 14px; justify-content: flex-start;">
+           <!-- Heads Up Materials -->
+<div class="pdf-grid">
 
-                <span class="btn-link"
-                      onclick="openModal('Integration_Heads_Up.pdf')">
-                    🔍 View Game Cards
-                </span>
+    <!-- Game Cards -->
+    <div class="pdf-card">
 
-                <a href="Integration_Heads_Up.pdf"
-                   download
-                   class="btn-link">
-                    📥 Download Game Cards
-                </a>
+        <h4 style="margin: 0 0 12px;">
+            Integration Game Cards
+        </h4>
 
-                <span class="btn-link"
-                      onclick="openModal('Heads_Up_Instructions.pdf')">
-                    🔍 View Instructions
-                </span>
-
-                <a href="Heads_Up_Instructions.pdf"
-                   download
-                   class="btn-link">
-                    📥 Download Instructions
-                </a>
-
-            </div>
+        <div class="pdf-scroll-wrapper">
+            <iframe src="Integration_Heads_Up.pdf"
+                    title="Integration Heads Up game cards">
+            </iframe>
         </div>
+
+        <div class="pdf-actions">
+
+            <button class="btn-link"
+                    onclick="openModal('Integration_Heads_Up.pdf')">
+                🔍 Expand / Fullscreen
+            </button>
+
+            <a href="Integration_Heads_Up.pdf"
+               download
+               class="btn-link">
+                📥 Download
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Activity Instructions -->
+    <div class="pdf-card">
+
+        <h4 style="margin: 0 0 12px;">
+            Activity Instructions
+        </h4>
+
+        <div class="pdf-scroll-wrapper">
+            <iframe src="Heads_Up_Instructions.pdf"
+                    title="Integration Heads Up instructions">
+            </iframe>
+        </div>
+
+        <div class="pdf-actions">
+
+            <button class="btn-link"
+                    onclick="openModal('Heads_Up_Instructions.pdf')">
+                🔍 Expand / Fullscreen
+            </button>
+
+            <a href="Heads_Up_Instructions.pdf"
+               download
+               class="btn-link">
+                📥 Download
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 
         <!-- =========================================================
@@ -1997,116 +2060,117 @@ nav button.active {
             </p>
 
 
-            <!-- Partner Activity PDFs -->
-            <div class="pdf-grid">
-
-                <!-- Partner Matching Cards -->
-                <div class="pdf-card">
-
-                    <div style="padding-bottom: 8px; text-align: left;">
-                        <h4 style="color: var(--byu-navy);
-                                   margin: 0 0 4px 0;">
-                            Partner Matching Cards
-                        </h4>
-                    </div>
-
-                    <div class="pdf-scroll-wrapper">
-                        <iframe src="7.1_Activity_Cards.pdf"
-                                title="Find Your Integration Partner matching cards">
-                        </iframe>
-                    </div>
-
-                    <div class="pdf-actions">
-                        <span class="btn-link"
-                              onclick="openModal('7.1_Activity_Cards.pdf')">
-                            🔍 Expand / Fullscreen
-                        </span>
-
-                        <a href="7.1_Activity_Cards.pdf"
-                           download
-                           class="btn-link">
-                            📥 Download Cards
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <!-- Collaborative Worksheet -->
-                <div class="pdf-card">
-
-                    <div style="padding-bottom: 8px; text-align: left;">
-                        <h4 style="color: var(--byu-navy);
-                                   margin: 0 0 4px 0;">
-                            Collaborative Activity
-                        </h4>
-                    </div>
-
-                    <div class="pdf-scroll-wrapper">
-                        <iframe src="7.1_Activity.pdf"
-                                title="Integration by Parts collaborative activity">
-                        </iframe>
-                    </div>
-
-                    <div class="pdf-actions">
-                        <span class="btn-link"
-                              onclick="openModal('7.1_Activity.pdf')">
-                            🔍 Expand / Fullscreen
-                        </span>
-
-                        <a href="7.1_Activity.pdf"
-                           download
-                           class="btn-link">
-                            📥 Download Activity
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
-
-
             <!-- Supporting Concept Review -->
-            <div style="background: #f8fafc;
-                        border-left: 3px solid var(--outback-gold);
-                        padding: 14px 16px;
-                        border-radius: 6px;
-                        margin-top: 18px;
-                        text-align: left;">
+<p style="color: var(--charcoal);
+          font-size: 0.95rem;
+          line-height: 1.65;
+          text-align: left;">
 
-                <strong style="color: var(--byu-navy);">
-                    Supporting Concept Review:
-                </strong>
+    Before beginning the activity, students use a short
+    review sheet to recall where the integration-by-parts
+    formula comes from, practice choosing <em>u</em>
+    and <em>dv</em>, and consider whether the resulting
+    integral is actually simpler.
 
-                <span style="color: #444;
-                             font-size: 0.92rem;
-                             line-height: 1.6;">
-                    Before beginning the activity, students use a short review
-                    sheet to recall where the integration-by-parts formula comes
-                    from, practice choosing <em>u</em> and <em>dv</em>, and
-                    consider whether the resulting integral is actually simpler.
-                </span>
+</p>
 
-                <div class="pdf-actions"
-                     style="margin-top: 10px; justify-content: flex-start;">
 
-                    <span class="btn-link"
-                          onclick="openModal('7.1_Review.pdf')">
-                        🔍 View Concept Review
-                    </span>
+<!-- Partner Activity PDFs -->
+<div class="pdf-grid three-columns">
 
-                    <a href="7.1_Review.pdf"
-                       download
-                       class="btn-link">
-                        📥 Download Concept Review
-                    </a>
+    <!-- Concept Review -->
+    <div class="pdf-card">
 
-                </div>
+        <h4 style="margin: 0 0 12px;">
+            Concept Review
+        </h4>
 
-            </div>
+        <div class="pdf-scroll-wrapper">
+            <iframe src="7.1_Review.pdf"
+                    title="Integration by Parts concept review">
+            </iframe>
+        </div>
+
+        <div class="pdf-actions">
+
+            <button class="btn-link"
+                    onclick="openModal('7.1_Review.pdf')">
+                🔍 Expand
+            </button>
+
+            <a href="7.1_Review.pdf"
+               download
+               class="btn-link">
+                📥 Download
+            </a>
 
         </div>
 
+    </div>
+
+
+    <!-- Matching Cards -->
+    <div class="pdf-card">
+
+        <h4 style="margin: 0 0 12px;">
+            Partner Matching Cards
+        </h4>
+
+        <div class="pdf-scroll-wrapper">
+            <iframe src="7.1_Activity_Cards.pdf#page=2"
+                    title="Find Your Integration Partner matching cards">
+            </iframe>
+        </div>
+
+        <div class="pdf-actions">
+
+            <button class="btn-link"
+                    onclick="openModal('7.1_Activity_Cards.pdf#page=2')">
+                🔍 Expand
+            </button>
+
+            <a href="7.1_Activity_Cards.pdf"
+               download
+               class="btn-link">
+                📥 Download
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Collaborative Worksheet -->
+    <div class="pdf-card">
+
+        <h4 style="margin: 0 0 12px;">
+            Collaborative Worksheet
+        </h4>
+
+        <div class="pdf-scroll-wrapper">
+            <iframe src="7.1_Activity.pdf"
+                    title="Integration by Parts collaborative worksheet">
+            </iframe>
+        </div>
+
+        <div class="pdf-actions">
+
+            <button class="btn-link"
+                    onclick="openModal('7.1_Activity.pdf')">
+                🔍 Expand
+            </button>
+
+            <a href="7.1_Activity.pdf"
+               download
+               class="btn-link">
+                📥 Download
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
         <!-- =========================================================
              COLLABORATIVE BLACKBOARD EXAM REVIEWS
@@ -2163,16 +2227,16 @@ nav button.active {
             <div class="pdf-card">
 
                 <div class="pdf-scroll-wrapper" style="height: 480px;">
-                    <iframe src="Math213_Final_Exam_Review.pdf"
-                            title="MATH 213 collaborative final exam review guide">
-                    </iframe>
+                    <iframe src="Math213_Final_Exam_Review.pdf#page=3"
+        title="MATH 213 collaborative final exam review guide">
+</iframe>
                 </div>
 
                 <div class="pdf-actions">
                     <span class="btn-link"
-                          onclick="openModal('Math213_Final_Exam_Review.pdf')">
-                        🔍 Expand / Fullscreen
-                    </span>
+      onclick="openModal('Math213_Final_Exam_Review.pdf#page=3')">
+    🔍 Expand / Fullscreen
+</span>
 
                     <a href="Math213_Final_Exam_Review.pdf"
                        download
