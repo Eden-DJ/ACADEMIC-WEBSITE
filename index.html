@@ -3038,9 +3038,7 @@ opacity: 1;
         mappings between complex domains, particularly the role that symmetry
         plays in determining their geometric and algebraic properties.
         My current research investigates group-invariant maps from complex
-        spheres to hyperquadrics, with a particular focus on understanding
-        which target hyperquadrics admit such maps and constructing sharp
-        examples that realize lower bounds. To study these questions, I
+        spheres to hyperquadrics, with a particular focus on determining the attainable ranks and signatures of such maps and establishing sharp lower bounds on the target dimension. To study these questions, I
         combine techniques from complex analysis, algebra, and computational
         mathematics.
     </p>
@@ -3059,36 +3057,6 @@ opacity: 1;
         discuss potential collaborations.
     </p>
 </div>
-        <!-- 2 & 3. Side-by-Side Visualizations -->
-        <h3 class="home-section-title">Research at a Glance</h3>
-        
-        <div class="figure-grid">
-            
-            <!-- Visualizing the Geometry -->
-            <div class="figure-card">
-                <div>
-                    <div class="figure-img-container">
-                        <img src="Sphere_to_Hyperquadric.png" alt="Group-invariant CR map from sphere to hyperquadric">
-                    </div>
-                </div>
-                <p class="figure-caption">
-                    Group-invariant CR maps send complex spheres into hyperquadrics. Much of my research focuses on understanding when such maps exist and determining which target hyperquadrics can occur.
-                </p>
-            </div>
-
-            <!-- Signature Plots -->
-            <div class="figure-card">
-                <div>
-                    <div class="figure-img-container">
-                        <img src="signature_plot.png" alt="Signature Plot Analysis">
-                    </div>
-                </div>
-                <p class="figure-caption">
-                    Because each signature corresponds to a target hyperquadric, these plots provide a visual way to organize known constructions, reveal patterns, and identify examples.
-                </p>
-            </div>
-
-        </div>
 
         <!-- 4. Research Interests -->
         <h3 class="home-section-title">Research Interests</h3>
@@ -3099,6 +3067,111 @@ opacity: 1;
             <span class="tag">Invariant CR Maps</span>
             <span class="tag">Sphere and Hyperquadric Maps</span>
         </div>
+        
+
+        <!-- Research at a Glance -->
+<h3 class="home-section-title">Research at a Glance</h3>
+
+<!-- Mathematical Introduction -->
+<div class="figure-card">
+
+    <div style="display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 30px;">
+
+        <!-- Geometry Illustration -->
+        <div style="flex: 1 1 300px; min-width: 0;">
+
+            <img src="Sphere_to_Hyperquadric.png"
+                 alt="Group-invariant CR map from sphere to hyperquadric"
+                 style="display: block;
+                        width: 100%;
+                        height: auto;">
+
+        </div>
+
+        <!-- Mathematical Explanation -->
+        <div style="flex: 1 1 320px;
+                    min-width: 0;
+                    line-height: 1.7;
+                    color: #444;
+                    font-size: 0.95rem;">
+
+            <h4>From Spheres to Hyperquadrics</h4>
+
+            <p>
+                A hyperquadric denoted $Q(a,b)$ generalizes the sphere by allowing
+                both positive and negative terms in its defining
+                equation:
+            </p>
+
+            \[
+            \sum_{j=1}^{a}|w_j|^2
+            -
+            \sum_{j=a+1}^{a+b}|w_j|^2
+            =1.
+            \]
+
+            <p>
+                The pair $(a,b)$ is called the <strong>signature</strong>
+                of the hyperquadric. When $b=0$, the hyperquadric
+                is a sphere.
+            </p>
+
+          <p>
+    Much of my research focuses on determining which
+    hyperquadrics can occur as targets of group-invariant
+    monomial maps from the unit sphere in $\mathbb{C}^2$.
+</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Interactive Signature Explorer -->
+<div class="figure-card" style="margin-top: 25px;">
+
+    <h4>Exploring Attainable Signatures</h4>
+
+    <p style="color: #444;
+              line-height: 1.7;
+              font-size: 0.95rem;">
+
+        For the group-invariant monomial maps studied in my research,
+        each signature $(a,b)$ corresponds to the number of positive
+        and negative coefficients, respectively, in an associated
+        invariant polynomial. The <strong>rank</strong> of this
+        polynomial is the total number of nonzero coefficients,
+        $N=a+b$.
+
+    </p>
+
+    <p style="color: #444;
+              line-height: 1.7;
+              font-size: 0.95rem;">
+
+        The interactive explorer below displays selected computational
+        examples for maps invariant under the cyclic group
+        $\Gamma(p,2)=\langle \diag(\omega, \omega^2)\rangle$, where $\omega$ is a primitive $p^{th}$ root of unity and $p$ is odd. Select a value of $p$
+        and hover over individual points to explore their signatures
+        and ranks.
+
+    </p>
+
+    <iframe
+        src="signature_explorer_public.html"
+        title="Interactive Signature Explorer"
+        style="width: 100%;
+               height: 800px;
+               border: none;
+               display: block;"
+        loading="lazy">
+    </iframe>
+
+</div>
 
         <!-- 5. Publications & Research Projects -->
 <h3 class="home-section-title">Publications &amp; Research Projects</h3>
