@@ -1295,6 +1295,268 @@ nav button.active {
     color: var(--white);
     border-color: var(--coastal-teal);
 }
+
+
+/* =========================================
+   TEACHING RESOURCE CARDS
+========================================= */
+
+#teaching .pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+#teaching .pdf-card {
+    background: var(--white);
+    border: 1px solid #DCE5E3;
+    border-radius: 8px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(20, 38, 61, 0.05);
+
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Resource headings */
+
+#teaching .pdf-card h4 {
+    color: var(--byu-navy);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* PDF preview windows */
+
+#teaching .pdf-scroll-wrapper {
+    height: 340px;
+    border: 1px solid #DCE5E3;
+    border-radius: 5px;
+    background: #F6F8F7;
+}
+
+/* Resource action buttons */
+
+#teaching .pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+#teaching .pdf-card .pdf-actions {
+    border-top: 1px solid #DCE5E3;
+    padding-top: 14px;
+    margin-top: 16px;
+}
+
+#teaching .pdf-actions .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: 1px solid #D3E3DF;
+    border-radius: 5px;
+    background: #F2F7F5;
+    color: var(--coastal-teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+#teaching .pdf-actions .btn-link:hover {
+    background: var(--coastal-teal);
+    color: var(--white);
+    border-color: var(--coastal-teal);
+}
+
+/* Subtle card hover effect */
+
+@media (hover: hover) {
+
+    #teaching .pdf-card:hover {
+        border-color: #B8D2CD;
+        box-shadow: 0 6px 20px rgba(20, 38, 61, 0.08);
+    }
+
+}
+
+/* Mobile resource layout */
+
+@media (max-width: 700px) {
+
+    #teaching .pdf-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #teaching .pdf-card {
+        padding: 16px;
+    }
+
+}
+/* =========================================
+   TEACHING RESOURCE CARDS
+========================================= */
+
+#teaching .pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+#teaching .pdf-card {
+    background: var(--white);
+    border: 1px solid #DCE5E3;
+    border-radius: 8px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(20, 38, 61, 0.05);
+
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Resource headings */
+
+#teaching .pdf-card h4 {
+    color: var(--byu-navy);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* PDF preview windows */
+
+#teaching .pdf-scroll-wrapper {
+    height: 340px;
+    border: 1px solid #DCE5E3;
+    border-radius: 5px;
+    background: #F6F8F7;
+}
+
+/* Resource action buttons */
+
+#teaching .pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+#teaching .pdf-card .pdf-actions {
+    border-top: 1px solid #DCE5E3;
+    padding-top: 14px;
+    margin-top: 16px;
+}
+
+#teaching .pdf-actions .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: 1px solid #D3E3DF;
+    border-radius: 5px;
+    background: #F2F7F5;
+    color: var(--coastal-teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+#teaching .pdf-actions .btn-link:hover {
+    background: var(--coastal-teal);
+    color: var(--white);
+    border-color: var(--coastal-teal);
+}
+
+/* Subtle card hover effect */
+
+@media (hover: hover) {
+
+    #teaching .pdf-card:hover {
+        border-color: #B8D2CD;
+        box-shadow: 0 6px 20px rgba(20, 38, 61, 0.08);
+    }
+
+}
+
+/* Mobile resource layout */
+
+@media (max-width: 700px) {
+
+    #teaching .pdf-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #teaching .pdf-card {
+        padding: 16px;
+    }
+
+}
+        /* =========================================
+   CONSISTENT SECTION HEADINGS
+========================================= */
+
+.home-section-title,
+#teaching .container > h3 {
+    position: relative;
+    border-bottom: 1px solid #DCE5E3 !important;
+    padding-bottom: 12px !important;
+}
+
+.home-section-title::after,
+#teaching .container > h3::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 45px;
+    height: 3px;
+    background: var(--outback-gold);
+}
+
+        /* =========================================
+   STUDENT TESTIMONIALS
+========================================= */
+
+.student-quote {
+    background: #EAF2EF;
+    border-left: 4px solid var(--outback-gold);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 20px 0 25px;
+    color: var(--charcoal);
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.student-quote .quote-attribution {
+    color: var(--coastal-teal);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-style: normal;
+    margin-top: 10px;
+}
+
+
+
+
+
+
+
+        
+
+        /* END OF STYLE BLOCK */
+
+
     </style>
 </head>
 <body>
@@ -1945,31 +2207,18 @@ nav button.active {
             board.
         </p>
 
-        <!-- Student Quote: Lecture Notes -->
-        <div style="background: #f8fafc;
-                    border-left: 3px solid var(--outback-gold);
-                    padding: 10px 14px;
-                    border-radius: 6px;
-                    font-size: 0.88rem;
-                    color: #334155;
-                    margin: 15px 0 20px 0;
-                    text-align: left;
-                    font-style: italic;">
+       <!-- Student Quote: Lecture Notes -->
+<div class="student-quote">
 
-            "I found that [the lecture notes] allowed me to focus on understanding
-            and contemplating the material in class instead of worrying about
-            writing it all down."
+    "I found that [the lecture notes] allowed me to focus
+    on understanding and contemplating the material in class
+    instead of worrying about writing it all down."
 
-            <div style="font-style: normal;
-                        font-weight: bold;
-                        color: var(--byu-navy);
-                        font-size: 0.8rem;
-                        margin-top: 4px;">
-                — MATH 213 Student
-            </div>
+    <div class="quote-attribution">
+        — MATH 213 Student
+    </div>
 
-        </div>
-
+</div>
 
         <!-- Lecture Notes Grid -->
         <div class="pdf-grid">
@@ -2122,28 +2371,17 @@ nav button.active {
                         think-pair-share prompts, definitions, and strategy boxes.
                     </p>
 
-                    <div style="background: #f8fafc;
-                                border-left: 3px solid var(--outback-gold);
-                                padding: 12px;
-                                border-radius: 6px;
-                                font-size: 0.85rem;
-                                color: #334155;
-                                font-style: italic;">
 
-                        "The content and lessons are always presented in the same
+                    <!-- Student Quote: Template -->
+<div class="student-quote">
+
+"The content and lessons are always presented in the same
                         manner so we always know what to expect and how to receive
                         the lessons."
 
-                        <div style="font-style: normal;
-                                    font-weight: bold;
-                                    color: var(--byu-navy);
-                                    font-size: 0.78rem;
-                                    margin-top: 4px;">
-                            — MATH 112 Student
-                        </div>
-
-                    </div>
-
+    <div class="quote-attribution">
+        — MATH 112 Student
+    </div>
                 </div>
 
                 <div class="pdf-actions" style="margin-top: 20px;">
@@ -2403,30 +2641,18 @@ nav button.active {
 
 
         <!-- Student Quote: Classroom Community -->
-        <div style="background: #fffdf5;
-                    border-left: 3px solid var(--outback-gold);
-                    padding: 10px 14px;
-                    border-radius: 6px;
-                    font-size: 0.88rem;
-                    color: #334155;
-                    margin: 15px 0 20px 0;
-                    text-align: left;
-                    font-style: italic;">
+<div class="student-quote">
 
-            "She made class more fun by doing little things like Australian facts
+    "She made class more fun by doing little things like Australian facts
             of the day and icebreaker questions for us to discuss before class
             starts. I really enjoyed that, because it made it feel easier to
             interact with both her and my peers!"
 
-            <div style="font-style: normal;
-                        font-weight: bold;
-                        color: var(--byu-navy);
-                        font-size: 0.8rem;
-                        margin-top: 4px;">
-                — MATH 109 Student
-            </div>
+    <div class="quote-attribution">
+        — MATH 109 Student
+    </div>
 
-        </div>
+</div>
 
 
         <!-- Community Resources -->
