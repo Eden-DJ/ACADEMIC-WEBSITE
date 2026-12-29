@@ -1685,8 +1685,207 @@ opacity: 1;
         transition: none;
     }
 }
+/* =========================================
+   RESEARCH PUBLICATIONS & PROJECTS
+========================================= */
 
+.research-projects .project-card {
+    background: var(--white);
+    border: 1px solid #DCE5E3;
+    border-left: 4px solid var(--outback-gold);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(20, 38, 61, 0.03);
+}
 
+.research-projects .project-card h4 {
+    color: var(--byu-navy);
+    font-size: 1.08rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.research-projects .project-authors {
+    color: #56666C;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.research-projects .project-authors strong {
+    color: var(--byu-navy);
+    font-weight: 600;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: #56666C;
+}
+
+.research-projects .project-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.research-projects .status-accepted {
+    background: #E1EFE7;
+    color: #356449;
+}
+
+.research-projects .status-submitted {
+    background: #E5ECF4;
+    color: #34536B;
+}
+
+.research-projects .status-preparation {
+    background: #F0EEE7;
+    color: #796D4E;
+}
+
+.research-projects .status-ongoing {
+    background: #E8F1EF;
+    color: var(--coastal-teal);
+}
+
+.project-description {
+    color: #444;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.project-links {
+    margin-top: 14px;
+}
+
+.project-links a {
+    display: inline-block;
+    color: var(--coastal-teal);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+}
+/* =========================================
+   RESEARCH PRESENTATIONS TIMELINE
+========================================= */
+
+.presentations-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.presentations-content .montana-conference-photo {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.presentation-category {
+    color: var(--byu-navy);
+    font-size: 1.05rem;
+    margin: 0 0 18px;
+}
+
+.talk-timeline + .presentation-category {
+    margin-top: 30px;
+}
+
+.talk-timeline {
+    border-left: 2px solid #C8DEDB;
+    padding-left: 22px;
+    margin-left: 6px;
+}
+
+.talk-entry {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.talk-entry:last-child {
+    margin-bottom: 0;
+}
+
+.talk-entry::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--outback-gold);
+}
+
+.talk-title {
+    color: var(--byu-navy);
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.talk-event {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.talk-event:last-child {
+    margin-bottom: 0;
+}
+
+.talk-date {
+    color: var(--coastal-teal);
+    font-weight: 600;
+    font-size: 0.78rem;
+    margin-bottom: 3px;
+}
+
+.talk-conference {
+    color: #444;
+    font-size: 0.92rem;
+}
+
+.talk-location {
+    color: #657378;
+    font-size: 0.82rem;
+}
+
+/* Stack presentation timeline and photo on smaller screens */
+
+@media (max-width: 800px) {
+
+    .presentations-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .presentations-content .montana-conference-photo {
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+}
 
 
 
@@ -3173,125 +3372,318 @@ opacity: 1;
 
 </div>
 
-        <!-- 5. Publications & Research Projects -->
-<h3 class="home-section-title">Publications &amp; Research Projects</h3>
+       <!-- Publications & Research Projects -->
+<h3 class="home-section-title">
+    Publications &amp; Research Projects
+</h3>
 
-<div class="project-card">
-    <h4>Degree-Three Rational Sphere Maps: Sharp Denominator Region and Gram Normal Forms</h4>
-    <div class="project-authors">Eden Danielsen-Jensen, Dusty Grundmeier, Abdullah Al Helal, Valentin Kunz, Jiří Lebl, Ming Xiao, Weixia Zhu</div>
-    <div>
-        <span class="project-status">Accepted for publication</span>
-        • <em>Indiana University Mathematics Journal</em>
-        • <a href="https://doi.org/10.48550/arXiv.2608.29451" target="_blank" rel="noopener noreferrer" class="btn-link">arXiv:2608.29451</a>
+<div class="research-projects">
+
+    <!-- Accepted Publication -->
+    <div class="project-card">
+
+        <h4>
+            Degree-Three Rational Sphere Maps:
+            Sharp Denominator Region and Gram Normal Forms
+        </h4>
+
+        <div class="project-authors">
+            <strong>Eden Danielsen-Jensen</strong>,
+            Dusty Grundmeier, Abdullah Al Helal, Valentin Kunz,
+            Jiří Lebl, Ming Xiao, Weixia Zhu
+        </div>
+
+        <div class="project-meta">
+            <span class="project-status status-accepted">
+                Accepted for publication
+            </span>
+            <em>Indiana University Mathematics Journal</em>
+        </div>
+
+        <p class="project-description">
+            We study degree-three rational sphere maps between
+            complex unit balls. Using Gram matrix techniques,
+            we characterize exactly which normalized quadratic
+            denominators admit sphere maps, develop canonical
+            Gram normal forms, and describe the corresponding
+            moduli space.
+        </p>
+
+        <div class="project-links">
+            <a href="https://doi.org/10.48550/arXiv.2608.29451"
+               target="_blank"
+               rel="noopener noreferrer">
+                View preprint (arXiv:2608.29451) ↗
+            </a>
+        </div>
+
     </div>
-    <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 10px 0 0 0;">
-        We study degree-three rational sphere maps between complex unit balls. Using Gram matrix techniques, we characterize exactly which normalized quadratic denominators admit sphere maps, develop canonical Gram normal forms, and describe the corresponding moduli space.
-    </p>
-</div>
 
-<div class="project-card">
-    <h4>Lower Bounds for Invariant CR Maps</h4>
-    <div class="project-authors">Jennifer Brooks, Eden Danielsen-Jensen, Dusty Grundmeier, Alex Lee</div>
-    <div><span class="project-status">Submitted</span></div>
-    <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 0;">
-        We investigate lower bounds for group-invariant CR maps between spheres and hyperquadrics. By reformulating the problem in terms of invariant polynomials, their signatures, and associated positive matrices, we develop a new approach to proving sharp lower bounds relating the degree of the map to the target dimension.
-    </p>
-</div>
+    <!-- Submitted Manuscript -->
+    <div class="project-card">
 
-<div class="project-card">
-    <h4>Attainable Ranks and Signatures of Invariant Maps from Spheres to Hyperquadrics</h4>
-    <div class="project-authors">Jennifer Brooks, Eden Danielsen-Jensen</div>
-    <div>
-        <span class="project-status">In preparation</span>
-        • <em>Dissertation research</em>
+        <h4>Lower Bounds for Invariant CR Maps</h4>
+
+        <div class="project-authors">
+            Jennifer Brooks,
+            <strong>Eden Danielsen-Jensen</strong>,
+            Dusty Grundmeier, Alex Lee
+        </div>
+
+        <div class="project-meta">
+            <span class="project-status status-submitted">
+                Submitted
+            </span>
+        </div>
+
+        <p class="project-description">
+            We investigate lower bounds for group-invariant CR maps
+            between spheres and hyperquadrics. By reformulating
+            the problem in terms of invariant polynomials, their
+            signatures, and associated positive matrices, we develop
+            a new approach to proving sharp lower bounds relating
+            the degree of the map to the target dimension.
+        </p>
+
     </div>
-    <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 0;">
-        This paper investigates the attainable ranks and signatures of group-invariant CR maps from spheres to hyperquadrics. Through explicit constructions and elimination results, we obtain a complete characterization of the attainable ranks for maps invariant under the cyclic group $\Gamma(p,2)$, where $p$ is odd, and establish the sharp threshold for rank stability. We also identify families of attainable signatures, contributing towards a broader classification of such maps.
-    </p>
-</div>
 
-<div class="project-card">
-    <h4>Ranks and Signatures for Group-Invariant Polynomials</h4>
-    <div class="project-authors">Jennifer Brooks, Eden Danielsen-Jensen, Dusty Grundmeier, Alex Lee</div>
-    <div><span class="project-status">In preparation</span></div>
-    <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 0;">
-        We study the ranks and signatures of group-invariant polynomials, constructing a broad region of attainable signatures and identifying several families of low-rank examples.
-    </p>
-</div>
+    <!-- Dissertation Research -->
+    <div class="project-card">
 
-<div class="project-card">
-    <h4>Zeros of Complex Harmonic Polynomials</h4>
-    <div class="project-authors">Undergraduate research mentoring with Jennifer Brooks</div>
-    <div><span class="project-status">Ongoing</span></div>
-    <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 0;">
-        This undergraduate research project investigates the zeros of complex harmonic polynomials. My role involves helping students develop the mathematical background necessary for their investigations, discussing mathematical ideas and arguments, and assisting with the organization and exposition of their research findings.
-    </p>
+        <h4>
+            Attainable Ranks and Signatures of Invariant Maps
+            from Spheres to Hyperquadrics
+        </h4>
+
+        <div class="project-authors">
+            Jennifer Brooks,
+            <strong>Eden Danielsen-Jensen</strong>
+        </div>
+
+        <div class="project-meta">
+            <span class="project-status status-preparation">
+                In preparation
+            </span>
+            <em>Dissertation research</em>
+        </div>
+
+        <p class="project-description">
+            We investigate the attainable ranks and
+            signatures of group-invariant monomial maps from
+            the unit sphere in $\mathbb{C}^2$ to hyperquadrics.
+            Through explicit constructions and elimination results,
+            we obtain a complete characterization of the attainable
+            ranks for maps invariant under the cyclic group
+            $\Gamma(p,2)$, where $p$ is odd, and establish the sharp
+            threshold for rank stability. We also identify families
+            of attainable signatures, contributing towards a broader
+            classification of such maps.
+        </p>
+
+    </div>
+
+    <!-- Research Project -->
+    <div class="project-card">
+
+        <h4>
+            Ranks and Signatures for Group-Invariant Polynomials
+        </h4>
+
+        <div class="project-authors">
+            Jennifer Brooks,
+            <strong>Eden Danielsen-Jensen</strong>,
+            Dusty Grundmeier, Alex Lee
+        </div>
+
+        <div class="project-meta">
+            <span class="project-status status-preparation">
+                In preparation
+            </span>
+        </div>
+
+        <p class="project-description">
+            We study the ranks and signatures of group-invariant
+            polynomials, constructing a broad region of attainable
+            signatures and identifying several families of low-rank
+            examples.
+        </p>
+
+    </div>
+
+    <!-- Undergraduate Research Mentoring -->
+    <div class="project-card">
+
+        <h4>Zeros of Complex Harmonic Polynomials</h4>
+
+        <div class="project-authors">
+            Undergraduate research mentoring with Jennifer Brooks
+        </div>
+
+        <div class="project-meta">
+            <span class="project-status status-ongoing">
+                Ongoing
+            </span>
+        </div>
+
+        <p class="project-description">
+            This undergraduate research project investigates the
+            zeros of complex harmonic polynomials. My role involves
+            helping students develop the mathematical background
+            necessary for their investigations, discussing
+            mathematical ideas and arguments, and assisting with
+            the organization and exposition of their research
+            findings.
+        </p>
+
+    </div>
+
 </div>
-       <!-- 6. Presentations -->
+<!-- Presentations -->
 <h3 class="home-section-title">Presentations</h3>
 
 <div class="presentations-content">
 
+    <!-- Presentation Timeline -->
+    <div>
+
+        <h4 class="presentation-category">
+            Several Complex Variables
+        </h4>
+
+        <div class="talk-timeline">
+
+            <!-- Math of Montana -->
+            <div class="talk-entry">
+
+                <p class="talk-title">
+                    Existence and Nonexistence of Group-Invariant
+                    Maps from Spheres to Hyperquadrics
+                </p>
+
+                <div class="talk-event">
+                    <div class="talk-date">October 2026</div>
+                    <div class="talk-conference">
+                        Math of Montana Conference
+                    </div>
+                    <div class="talk-location">Bozeman, MT</div>
+                </div>
+
+            </div>
+
+            <!-- Repeated Conference Presentation -->
+            <div class="talk-entry">
+
+                <p class="talk-title">
+                    Signatures for Group-Invariant Monomial
+                    Maps from Spheres to Hyperquadrics
+                </p>
+
+                <div class="talk-event">
+                    <div class="talk-date">March 2026</div>
+                    <div class="talk-conference">
+                        MAA Intermountain Section Meeting
+                    </div>
+                    <div class="talk-location">Provo, UT</div>
+                </div>
+
+                <div class="talk-event">
+                    <div class="talk-date">February 2026</div>
+                    <div class="talk-conference">
+                        BYU Student Research Conference
+                    </div>
+                    <div class="talk-location">Provo, UT</div>
+                </div>
+
+                <div class="talk-event">
+                    <div class="talk-date">January 2026</div>
+                    <div class="talk-conference">
+                        Joint Mathematics Meetings (JMM)
+                    </div>
+                    <div class="talk-location">Washington, DC</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Algebra Presentations -->
+        <h4 class="presentation-category">Algebra</h4>
+
+        <div class="talk-timeline">
+
+            <div class="talk-entry">
+
+                <p class="talk-title">
+                    A Revised Introduction for the
+                    Base Semisimple Class
+                </p>
+
+                <div class="talk-event">
+                    <div class="talk-date">December 2022</div>
+                    <div class="talk-conference">
+                        Australian Algebra Conference
+                    </div>
+                    <div class="talk-location">
+                        Sunshine Coast, QLD
+                    </div>
+                </div>
+
+                <div class="talk-event">
+                    <div class="talk-date">December 2022</div>
+                    <div class="talk-conference">
+                        Australian Mathematical Society Conference
+                    </div>
+                    <div class="talk-location">Sydney, NSW</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Conference Photograph -->
     <figure class="montana-conference-photo">
+
         <div class="figure-img-container"
-             style="min-height: auto; margin-bottom: 8px; cursor: pointer;"
+             style="min-height: auto;
+                    margin-bottom: 8px;
+                    cursor: pointer;"
              onclick="openModal('MoM_Photo.jpg', true)">
+
             <img src="MoM_Photo.jpg"
                  alt="Participants at the Math of Montana Conference, October 2026"
                  loading="lazy"
-                 style="display: block; width: 100%; height: auto;">
+                 style="display: block;
+                        width: 100%;
+                        height: auto;">
+
         </div>
 
         <div style="text-align: right; margin-bottom: 8px;">
-            <span class="btn-link"
-                  onclick="openModal('MoM_Photo.jpg', true)"
-                  style="font-size: 0.85rem;">
+
+            <button class="btn-link"
+                    onclick="openModal('MoM_Photo.jpg', true)"
+                    style="font-size: 0.85rem;
+                           border: none;
+                           background: none;
+                           padding: 0;">
                 🔍 Expand / Fullscreen
-            </span>
+            </button>
+
         </div>
 
-        <figcaption style="text-align: center; color: #555; font-size: 0.9rem; line-height: 1.5; margin-top: 6px;">
+        <figcaption style="text-align: center;
+                           color: #555;
+                           font-size: 0.85rem;
+                           line-height: 1.5;
+                           margin-top: 6px;">
+
             Math of Montana Conference, Bozeman, October 2026.
+
         </figcaption>
+
     </figure>
-
-    <h4 style="color: var(--byu-navy); margin-top: 0; margin-bottom: 8px;">
-        Several Complex Variables
-    </h4>
-
-    <div class="presentation-entry">
-        <p style="margin: 0 0 5px 0; font-weight: bold; color: #333;">
-            Existence and Nonexistence of Group-Invariant Maps from Spheres to Hyperquadrics
-        </p>
-        <ul style="margin: 0; color: #555; font-size: 0.95rem; line-height: 1.6; padding-left: 20px;">
-            <li>Math of Montana Conference, Bozeman, MT, October 2026</li>
-        </ul>
-    </div>
-
-    <div class="presentation-entry">
-        <p style="margin: 0 0 5px 0; font-weight: bold; color: #333;">
-            Signatures for Group-Invariant Monomial Maps from Spheres to Hyperquadrics
-        </p>
-        <ul style="margin: 0; color: #555; font-size: 0.95rem; line-height: 1.6; padding-left: 20px;">
-            <li>MAA Intermountain Section Meeting, Provo, UT, March 2026</li>
-            <li>BYU Student Research Conference, Provo, UT, February 2026</li>
-            <li>Joint Mathematics Meetings (JMM), Washington, DC, January 2026</li>
-        </ul>
-    </div>
-
-    <h4 style="color: var(--byu-navy); margin-bottom: 8px;">
-        Algebra
-    </h4>
-
-    <div class="presentation-entry">
-        <p style="margin: 0 0 5px 0; font-weight: bold; color: #333;">
-            A Revised Introduction for the Base Semisimple Class
-        </p>
-        <ul style="margin: 0; color: #555; font-size: 0.95rem; line-height: 1.6; padding-left: 20px;">
-            <li>Australian Algebra Conference, Sunshine Coast, QLD, December 2022</li>
-            <li>Australian Mathematical Society Conference, Sydney, NSW, December 2022</li>
-        </ul>
-    </div>
 
 </div>
         <!-- Research Activities & Workshops -->
