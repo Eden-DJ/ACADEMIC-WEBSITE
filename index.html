@@ -1064,6 +1064,127 @@ nav button.active {
     }
 
 }
+
+        /* =========================================
+   WEBSITE FOOTER
+========================================= */
+
+.site-footer {
+    background: var(--byu-navy);
+    color: var(--ivory);
+    padding: 35px 25px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--outback-gold);
+    text-align: left;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 25px;
+}
+
+.footer-identity h3 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    color: var(--white);
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+}
+
+.footer-identity p {
+    color: #CADAD9;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Contact links */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.footer-links a,
+.footer-links button {
+    font-family: 'Inter', sans-serif;
+    color: var(--light-teal);
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+/* Footer bottom row */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(169, 213, 208, 0.25);
+    padding-top: 18px;
+    gap: 15px;
+    color: #CADAD9;
+    font-size: 0.8rem;
+}
+
+/* Back to top button */
+
+.back-to-top {
+    font-family: 'Inter', sans-serif;
+    background: transparent;
+    border: 1px solid var(--light-teal);
+    border-radius: 5px;
+    color: var(--light-teal);
+    font-size: 0.8rem;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.back-to-top:hover {
+    background: var(--light-teal);
+    color: var(--byu-navy);
+}
+
+/* Mobile footer */
+
+@media (max-width: 600px) {
+
+    .footer-main {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+}
     </style>
 </head>
 <body>
@@ -2887,6 +3008,64 @@ nav button.active {
 
     </div>
 </div>
+
+
+    <!-- Website Footer -->
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-main">
+
+            <!-- Academic Information -->
+            <div class="footer-identity">
+
+                <h3>Eden Danielsen-Jensen</h3>
+
+                <p>
+                    Department of Mathematics<br>
+                    Brigham Young University
+                </p>
+
+            </div>
+
+            <!-- Contact and CV -->
+            <div class="footer-links">
+
+                <a href="mailto:edendj@math.byu.edu">
+                    edendj@math.byu.edu
+                </a>
+
+                <button type="button"
+                        onclick="showPage('cv')">
+                    Curriculum Vitae
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="footer-bottom">
+
+            <span>© Eden Danielsen-Jensen</span>
+
+            <button type="button"
+                    class="back-to-top"
+                    onclick="window.scrollTo({
+                        top: 0,
+                        behavior: window.matchMedia(
+                            '(prefers-reduced-motion: reduce)'
+                        ).matches ? 'auto' : 'smooth'
+                    })">
+                ↑ Back to Top
+            </button>
+
+        </div>
+
+    </div>
+
+</footer>
 
 <!-- Modal Popup for PDFs and Images -->
 <div id="pdfModal" class="modal-overlay">
