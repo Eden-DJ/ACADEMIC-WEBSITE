@@ -226,13 +226,73 @@
         color: var(--byu-navy);
     }
 
-    .news-list {
-        text-align: left;
-        line-height: 1.8;
-        color: #444;
-        padding-left: 20px;
-        margin-top: 15px;
-    }
+    /* =========================================
+   RECENT NEWS TIMELINE
+========================================= */
+
+.news-list {
+    list-style: none;
+    text-align: left;
+    color: var(--charcoal);
+    line-height: 1.7;
+    padding: 0;
+    margin: 25px 0 0 8px;
+}
+
+.news-list li {
+    position: relative;
+    padding: 0 0 25px 30px;
+}
+
+.news-list li:last-child {
+    padding-bottom: 0;
+}
+
+/* Vertical connecting line */
+.news-list li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: -10px;
+    width: 2px;
+    background: #B8D2CD;
+}
+
+/* Timeline dots */
+.news-list li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--outback-gold);
+    border: 3px solid #DFEBE8;
+}
+
+/* Date labels */
+.news-list li > strong {
+    display: block;
+    color: var(--coastal-teal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Publication links */
+.news-list a {
+    color: var(--coastal-teal);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.news-list a:hover {
+    color: var(--byu-navy);
+    text-decoration: underline;
+}
 
     /* Container layout for tag chips */
 .tag-container {
@@ -662,6 +722,216 @@ nav button.active {
     background-color: var(--light-teal);
     color: var(--byu-navy);
 }
+        /* =========================================
+   HOMEPAGE HERO WITH HOPF FIBRATION
+========================================= */
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--byu-navy) 10%,
+        #1E374E 70%,
+        var(--slate-blue) 100%
+    );
+    padding: 60px 30px;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    max-width: 1150px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.hero-text {
+    min-width: 0;
+    text-align: left;
+}
+
+.hero-text h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--light-teal);
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    color: var(--ivory);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hero-buttons .btn-secondary {
+    border: 1px solid var(--light-teal);
+    border-radius: 5px;
+    padding: 10px 18px;
+}
+
+.hero-buttons .btn-secondary:first-child {
+    background: var(--light-teal);
+    color: var(--byu-navy);
+}
+
+.hero-buttons .btn-secondary:hover {
+    background: var(--white);
+    color: var(--byu-navy);
+    border-color: var(--white);
+}
+
+
+/* =========================================
+   HOPF FIBRATION VISUALIZATION
+========================================= */
+
+.hopf-container {
+    position: relative;
+    min-width: 0;
+    min-height: 350px;
+    align-self: stretch;
+}
+
+#hopfCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 40px);
+    display: block;
+    pointer-events: none;
+}
+
+.hopf-animation-button {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: transparent;
+    color: var(--light-teal);
+    border: 1px solid rgba(169, 213, 208, 0.35);
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.hopf-animation-button:hover {
+    background: rgba(169, 213, 208, 0.12);
+}
+
+
+/* =========================================
+   ABOUT ME SECTION
+========================================= */
+
+.about-me-grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.about-me-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 5px 16px rgba(20, 38, 61, 0.12);
+}
+
+.about-me-content {
+    color: var(--charcoal);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.about-me-content > p:first-child {
+    margin-top: 0;
+}
+
+.quick-facts {
+    background: #EAF2EF;
+    border-left: 3px solid var(--outback-gold);
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin-top: 20px;
+}
+
+.quick-facts h4 {
+    color: var(--byu-navy);
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+}
+
+.quick-facts ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.quick-facts li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.quick-facts li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+
+    .hero-section {
+        padding: 35px 22px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero-text {
+        text-align: left;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .hopf-container {
+        min-height: 290px;
+    }
+
+    .about-me-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .about-me-photo {
+        width: 70%;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
     </style>
 </head>
 <body>
@@ -681,51 +951,137 @@ nav button.active {
 
 <!-- Home Page -->
 <div id="home" class="page active">
+
     <!-- Hero Section -->
     <section class="hero-section">
+
         <div class="hero-container">
-            <img src="Profile_Photo.jpeg" alt="Eden Danielsen-Jensen" class="hero-photo">
+
+            <!-- Academic Introduction -->
             <div class="hero-text">
+
                 <h2>Hi, I'm Eden Danielsen-Jensen.</h2>
 
-                <p style="font-style: italic; color: var(--light-teal);
-          margin-top: -10px; margin-bottom: 18px;">
-    I usually go by <strong>Eden DJ</strong>.
-</p>
+                <p style="color: var(--light-teal);
+                          margin-top: -10px;
+                          margin-bottom: 18px;">
+                    I usually go by <strong>Eden DJ</strong>.
+                </p>
+
                 <p>
-                    I am a Ph.D. candidate in Mathematics at Brigham Young University, studying several complex variables under the supervision of Professor Jennifer Brooks. My research focuses on invariant CR mappings and proper holomorphic maps between spheres and hyperquadrics. 
+                    I am a Ph.D. candidate in Mathematics at
+                    Brigham Young University, studying several complex
+                    variables under the supervision of Professor
+                    Jennifer Brooks. My research focuses on invariant
+                    CR mappings and proper holomorphic maps between
+                    spheres and hyperquadrics.
                 </p>
-                <p style="margin-bottom: 25px;">
-                    I am also passionate about undergraduate mathematics education and designing interactive learning experiences that help students build conceptual understanding and become confident, independent problem solvers.
+
+                <p>
+                    I am also passionate about undergraduate mathematics
+                    education and designing interactive learning
+                    experiences that help students build conceptual
+                    understanding and become confident, independent
+                    problem solvers.
                 </p>
+
                 <div class="hero-buttons">
-                    <button class="btn-secondary" onclick="showPage('teaching')">View Teaching</button>
-                    <button class="btn-secondary" onclick="showPage('research')">Explore Research</button>
+
+                    <button class="btn-secondary"
+                            onclick="showPage('teaching')">
+                        View Teaching
+                    </button>
+
+                    <button class="btn-secondary"
+                            onclick="showPage('research')">
+                        Explore Research
+                    </button>
+
                 </div>
+
             </div>
+
+            <!-- Animated Hopf Fibration -->
+            <div class="hopf-container">
+
+                <canvas id="hopfCanvas"
+                        role="img"
+                        aria-label="Stereographic projection of
+                        fibers of the Hopf fibration">
+                </canvas>
+
+                <button id="hopfAnimationButton"
+                        class="hopf-animation-button"
+                        type="button">
+                    Pause animation
+                </button>
+
+            </div>
+
         </div>
+
     </section>
+
 
     <!-- Main Content Container -->
     <div class="container">
-       <!-- About Me Section -->
-        <h3 class="home-section-title">About Me</h3>
-        <div style="text-align: left; line-height: 1.7; color: #444; font-size: 1.05rem;">
-            <p>
-                I grew up in Queensland, Australia before moving to the United States to pursue graduate studies at BYU, where I enjoy finding ways to communicate complex ideas through clear explanations, visual design, and active learning.
-            </p>
-            <p>
-                Outside of mathematics, I enjoy reading, baking, travelling, and sharing Australian culture with my students through a daily "Five Minutes of Australia" classroom tradition.
-            </p>
 
-            <div class="quick-facts">
-                <h4>Fun Facts</h4>
-                <ul style="text-align: left; padding-left: 20px; line-height: 1.8;">
-                    <li>🔆 Originally from the Sunshine Coast, Queensland, Australia.</li>
-                    <li>🏐 Member of the 2022 Australian UniSport Nationals Division I Championship volleyball team.</li>
-                    <li>🦔 Proud owner of a pet hedgehog named Pickles.</li>
-                </ul>
+        <!-- About Me Section -->
+        <h3 class="home-section-title">About Me</h3>
+
+        <div class="about-me-grid">
+
+            <!-- Profile Photograph -->
+            <div>
+                <img src="Profile_Photo.jpeg"
+                     alt="Eden Danielsen-Jensen"
+                     class="about-me-photo">
             </div>
+
+            <!-- Personal Introduction and Fun Facts -->
+            <div class="about-me-content">
+
+                <p>
+                    I grew up in Queensland, Australia before moving
+                    to the United States to pursue graduate studies
+                    at BYU, where I enjoy finding ways to communicate
+                    complex ideas through clear explanations,
+                    visual design, and active learning.
+                </p>
+
+                <p>
+                    Outside of mathematics, I enjoy reading, baking,
+                    traveling, and sharing Australian culture with
+                    my students through a daily
+                    "Five Minutes of Australia" classroom tradition.
+                </p>
+
+                <div class="quick-facts">
+
+                    <h4>Fun Facts</h4>
+
+                    <ul>
+                        <li>
+                            🔆 Originally from the Sunshine Coast,
+                            Queensland, Australia.
+                        </li>
+
+                        <li>
+                            🏐 Member of the 2022 Australian UniSport
+                            Nationals Division I Championship
+                            volleyball team.
+                        </li>
+
+                        <li>
+                            🦔 Proud owner of a pet hedgehog
+                            named Pickles.
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
         </div>
 
         <!-- Research & Teaching Snapshots -->
@@ -768,24 +1124,20 @@ nav button.active {
 <h3 class="home-section-title">Recent News</h3>
 <ul class="news-list">
     <li>
-        <strong>December 2026:</strong>
+        <strong>December 2026</strong>
         <a href="https://arxiv.org/abs/2608.29451" target="_blank" rel="noopener noreferrer">
             <em>Degree-Three Rational Sphere Maps: Sharp Denominator Region and Gram Normal Forms</em>
         </a>
         accepted for publication in the Indiana University Mathematics Journal.
     </li>
     <li>
-        <strong>November 2026:</strong>
+        <strong>November 2026</strong>
         Submitted <em>Lower Bounds for Invariant CR Maps</em>.
     </li>
     <li>
-        <strong>June 2026:</strong>
+        <strong>June 2026</strong>
         Invited participant at the 2026 Collaborative Workshop in Several Complex Variables
         at the Institute for Advanced Study in Princeton.
-    </li>
-    <li>
-        <strong>Summer 2026:</strong>
-        Instructor of Record for MATH 213 (Elementary Linear Algebra).
     </li>
 </ul>
 
@@ -2492,5 +2844,338 @@ nav button.active {
     }
 </script>
 
+
+
+
+    <script>
+/* =========================================
+   ANIMATED HOPF FIBRATION
+========================================= */
+
+(function () {
+
+    const canvas = document.getElementById("hopfCanvas");
+    const toggle = document.getElementById("hopfAnimationButton");
+
+    if (!canvas || !toggle) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    /* Visualization settings */
+
+    const settings = {
+        opacity: 0.30,
+        scale: 0.147,
+        rotationSpeed: 0.108,
+        lineWidth: 0.94,
+        fiberCount: 12,
+        samples: 128
+    };
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let width = 0;
+    let height = 0;
+
+    let angle = 0.4;
+    let previousTime = null;
+
+    let playing = !reducedMotion.matches;
+    let visible = true;
+    let animationId = null;
+
+    const fibers = [];
+
+    /* Generate the Hopf fibers */
+
+    const etaValues = [
+        0.23, 0.43, 0.63, 0.83, 1.02
+    ];
+
+    etaValues.forEach(eta => {
+
+        for (let k = 0; k < settings.fiberCount; k++) {
+
+            const phi =
+                2 * Math.PI * k / settings.fiberCount;
+
+            const points = [];
+
+            for (let j = 0; j <= settings.samples; j++) {
+
+                const t =
+                    2 * Math.PI * j / settings.samples;
+
+                /*
+                Points on S^3:
+
+                z1 = cos(eta) * exp(it)
+                z2 = sin(eta) * exp(i(t + phi))
+                */
+
+                const a = Math.cos(eta) * Math.cos(t);
+                const b = Math.cos(eta) * Math.sin(t);
+
+                const c =
+                    Math.sin(eta) * Math.cos(t + phi);
+
+                const d =
+                    Math.sin(eta) * Math.sin(t + phi);
+
+                /*
+                Stereographic projection:
+
+                S^3 minus the projection point -> R^3
+                */
+
+                points.push([
+                    a / (1 - d),
+                    b / (1 - d),
+                    c / (1 - d)
+                ]);
+
+            }
+
+            fibers.push(points);
+        }
+
+    });
+
+
+    /* Draw the projected fibers */
+
+    function draw() {
+
+        if (!width || !height) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const scale =
+            Math.min(width, height) * settings.scale;
+
+        const centerX = width * 0.5;
+        const centerY = height * 0.5;
+
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+
+        const cosB = Math.cos(0.64);
+        const sinB = Math.sin(0.64);
+
+        ctx.strokeStyle =
+            `rgba(169, 213, 208, ${settings.opacity})`;
+
+        ctx.lineWidth = settings.lineWidth;
+
+        fibers.forEach(points => {
+
+            ctx.beginPath();
+
+            points.forEach(([x, y, z], index) => {
+
+                /* Rotate in three-dimensional space */
+
+                const X = x * cosA + z * sinA;
+
+                const Z = -x * sinA + z * cosA;
+
+                const Y = y * cosB - Z * sinB;
+
+                /* Project onto the canvas */
+
+                const px = centerX + scale * X;
+                const py = centerY + scale * Y;
+
+                if (index === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+
+            });
+
+            ctx.stroke();
+
+        });
+
+    }
+
+
+    /* Responsive canvas sizing */
+
+    function resize() {
+
+        const rect = canvas.getBoundingClientRect();
+
+        width = rect.width;
+        height = rect.height;
+
+        if (!width || !height) return;
+
+        const ratio = Math.min(
+            window.devicePixelRatio || 1, 2
+        );
+
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+
+        ctx.setTransform(
+            ratio, 0, 0, ratio, 0, 0
+        );
+
+        draw();
+        startAnimation();
+
+    }
+
+
+    /* Animation loop */
+
+    function animate(currentTime) {
+
+        animationId = null;
+
+        if (!playing || !visible || document.hidden
+            || !width || !height) {
+            previousTime = null;
+            return;
+        }
+
+        if (previousTime !== null) {
+
+            const delta = Math.min(
+                (currentTime - previousTime) / 1000,
+                0.05
+            );
+
+            angle += delta * settings.rotationSpeed;
+
+        }
+
+        previousTime = currentTime;
+
+        draw();
+
+        animationId = requestAnimationFrame(animate);
+
+    }
+
+    function startAnimation() {
+
+        if (playing && visible && !document.hidden
+            && width && height && animationId === null) {
+
+            previousTime = null;
+            animationId = requestAnimationFrame(animate);
+
+        }
+
+    }
+
+    function stopAnimation() {
+
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        previousTime = null;
+
+    }
+
+
+    /* Pause and play controls */
+
+    function updateButton() {
+
+        toggle.textContent = playing
+            ? "Pause animation"
+            : "Play animation";
+
+    }
+
+    toggle.addEventListener("click", function () {
+
+        playing = !playing;
+
+        updateButton();
+
+        if (playing) {
+            startAnimation();
+        } else {
+            stopAnimation();
+        }
+
+    });
+
+
+    /* Stop animation when it is not visible */
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            visible = entries[0].isIntersecting;
+
+            if (visible) {
+                startAnimation();
+            } else {
+                stopAnimation();
+            }
+
+        });
+
+        observer.observe(canvas);
+
+    }
+
+    document.addEventListener("visibilitychange", function () {
+
+        if (document.hidden) {
+            stopAnimation();
+        } else {
+            startAnimation();
+        }
+
+    });
+
+
+    /* Respect reduced-motion accessibility preferences */
+
+    reducedMotion.addEventListener("change", function (event) {
+
+        playing = !event.matches;
+
+        updateButton();
+
+        if (playing) {
+            startAnimation();
+        } else {
+            stopAnimation();
+        }
+
+    });
+
+
+    /* Initialize the visualization */
+
+    if ("ResizeObserver" in window) {
+
+        const observer = new ResizeObserver(resize);
+        observer.observe(canvas);
+
+    } else {
+        window.addEventListener("resize", resize);
+    }
+
+    updateButton();
+    resize();
+
+})();
+</script>
 </body>
 </html>
