@@ -1888,7 +1888,182 @@ opacity: 1;
 }
 
 
+/* =========================================
+   SERVICE & OUTREACH CARDS
+========================================= */
 
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 20px 0 30px;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid #DCE5E3;
+    border-top: 4px solid var(--outback-gold);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(20, 38, 61, 0.04);
+}
+
+.service-card h4 {
+    color: var(--byu-navy);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.service-institution {
+    color: #56666C;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.service-date {
+    display: inline-block;
+    background: #E8F1EF;
+    color: var(--coastal-teal);
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.service-card p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.service-initiatives {
+    border-top: 1px solid #DCE5E3;
+    margin-top: 20px;
+    padding-top: 5px;
+}
+
+.service-initiative {
+    padding: 14px 0;
+    border-bottom: 1px solid #E8EEEC;
+}
+
+.service-initiative:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.service-initiative h5 {
+    color: var(--coastal-teal);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.service-initiative p {
+    color: #555;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+}
+
+        /* Professional Development Activities */
+
+.service-feature-list {
+    display: grid;
+    gap: 18px;
+    margin: 20px 0 30px;
+}
+
+.service-feature {
+    background: #F0F6F4;
+    border: 1px solid #DCE5E3;
+    border-left: 4px solid var(--outback-gold);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: left;
+}
+
+.service-feature h4 {
+    color: var(--byu-navy);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.service-feature-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    color: var(--coastal-teal);
+    font-weight: 600;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+}
+
+.service-feature p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Student Outreach & Mentoring Grid */
+
+.service-outreach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+.service-outreach-grid .service-card {
+    padding: 20px;
+}
+
+.service-outreach-grid .service-card h4 {
+    font-size: 1.05rem;
+}
+
+.service-outreach-grid .service-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 950px) {
+    .service-outreach-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .service-outreach-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+        
 
 
 
@@ -3799,224 +3974,245 @@ opacity: 1;
         </p>
 
 
-        <!-- =========================================================
-             DEPARTMENTAL & GRADUATE LEADERSHIP
-        ========================================================== -->
-        <h3 class="home-section-title">
-            Departmental &amp; Graduate Leadership
-        </h3>
+        <!-- Departmental & Graduate Leadership -->
+<h3 class="home-section-title">
+    Departmental &amp; Graduate Leadership
+</h3>
 
+<div class="service-grid">
 
-        <!-- Assistant Director, Women in Math -->
-        <div class="project-card">
+    <!-- Women in Math -->
+    <div class="service-card">
 
-            <h4>Assistant Director, Women in Math</h4>
+        <h4>Assistant Director, Women in Math</h4>
 
-            <div class="project-authors">
-                Brigham Young University Department of Mathematics
+        <div class="service-institution">
+            Brigham Young University Department of Mathematics
+        </div>
+
+        <span class="service-date">2026–Present</span>
+
+        <p>
+            Help lead Women in Math within the department by
+            organizing events and initiatives that strengthen
+            community, support professional development, and
+            connect students and faculty.
+        </p>
+
+        <div class="service-initiatives">
+
+            <div class="service-initiative">
+                <h5>Imposter Syndrome in Mathematics</h5>
+                <p>
+                    Organized a departmental seminar bringing
+                    students and faculty together to discuss
+                    navigating imposter syndrome in academic
+                    mathematics.
+                </p>
             </div>
 
-            <div class="project-status">
-                2026–Present
+            <div class="service-initiative">
+                <h5>Weekly Women in Math Lunch</h5>
+                <p>
+                    Coordinate an informal space for students
+                    to connect, build friendships, and strengthen
+                    community within the department.
+                </p>
             </div>
 
-            <p style="color: #444;
-                      line-height: 1.6;
-                      font-size: 0.98rem;
-                      margin: 8px 0 12px 0;">
-                Help lead Women in Math within the department by organizing events and initiatives that strengthen community, support professional development, and connect students and faculty.
-            </p>
-
-            <ul style="color: #444;
-                       line-height: 1.6;
-                       font-size: 0.98rem;
-                       margin: 8px 0 0 0;
-                       padding-left: 20px;">
-
-    <li style="margin-bottom: 6px;">
-        Organized a departmental seminar on
-        <strong>Imposter Syndrome in Mathematics</strong>, bringing students
-        and faculty together for a conversation about navigating imposter
-        syndrome in academic mathematics.
-    </li>
-
-    <li style="margin-bottom: 6px;">
-        Coordinate a <strong>weekly Women in Math lunch</strong>, providing
-        an informal space for students to connect, build friendships, and
-        strengthen community within the department.
-    </li>
-
-    <li>
-        Assist with event planning, communication, scheduling, and other
-        administrative responsibilities for Women in Math.
-    </li>
-
-            </ul>
+            <div class="service-initiative">
+                <h5>Event Organization</h5>
+                <p>
+                    Assist with event planning, communication,
+                    scheduling, and other administrative
+                    responsibilities for Women in Math.
+                </p>
+            </div>
 
         </div>
 
+    </div>
 
-        <!-- Graduate Student Cohort Representative -->
-        <div class="project-card">
+    <!-- Graduate Student Leadership -->
+    <div class="service-card">
 
-            <h4>Graduate Student Cohort Representative</h4>
+        <h4>Graduate Student Cohort Representative</h4>
 
-            <div class="project-authors">
-                Brigham Young University Department of Mathematics
+        <div class="service-institution">
+            Brigham Young University Department of Mathematics
+        </div>
+
+        <span class="service-date">2024–Present</span>
+
+        <p>
+            Represent the mathematics graduate student cohort
+            and develop initiatives that support graduate
+            student professional development, research progress,
+            and community.
+        </p>
+
+        <div class="service-initiatives">
+
+            <div class="service-initiative">
+                <h5>Graduate Student Advocacy</h5>
+                <p>
+                    Communicate graduate student feedback,
+                    concerns, and suggestions to the department.
+                </p>
             </div>
 
-            <div class="project-status">
-                2024–Present
+            <div class="service-initiative">
+                <h5>Graduate Student Writing Group</h5>
+                <p>
+                    Founded and organize a writing group that
+                    provides regular accountability and peer
+                    support for research writing.
+                </p>
             </div>
 
-            <p style="color: #444;
-                      line-height: 1.6;
-                      font-size: 0.98rem;
-                      margin: 8px 0 12px 0;">
-                Represent the mathematics graduate student cohort and develop
-                initiatives that support graduate student professional
-                development, research progress, and community.
-            </p>
-
-            <ul style="color: #444;
-                       line-height: 1.6;
-                       font-size: 0.98rem;
-                       margin: 8px 0 0 0;
-                       padding-left: 20px;">
-
-                <li style="margin-bottom: 6px;">
-                    Communicate graduate student feedback, concerns, and
-                    suggestions to the department.
-                </li>
-
-                <li style="margin-bottom: 6px;">
-                    Founded and organize a
-                    <strong>graduate student writing group</strong> that provides
-                    regular accountability and peer support for research writing.
-                </li>
-
-                <li style="margin-bottom: 6px;">
-                    Organized a professional development workshop on
-                    <strong>building an academic website</strong>, helping
-                    graduate students develop an online professional presence
-                    and showcase their research, teaching, and academic work.
-                </li>
-
-                <li>
-                    Organize graduate student community-building activities,
-                    including events for incoming students and graduate student game nights.
-                </li>
-
-            </ul>
+            <div class="service-initiative">
+                <h5>Community Building</h5>
+                <p>
+                    Organize graduate student community-building
+                    activities, including events for incoming
+                    students and graduate student game nights.
+                </p>
+            </div>
 
         </div>
 
-
-        <!-- =========================================================
-             TEACHING & PROFESSIONAL DEVELOPMENT
-        ========================================================== -->
-        <h3 class="home-section-title">
-            Teaching &amp; Professional Development
-        </h3>
-
-
-        <!-- TA Training Workshop -->
-<div class="project-card">
-
-    <h4>Invited Speaker, Graduate TA Training</h4>
-
-    <div class="project-authors">
-        Brigham Young University Department of Mathematics
     </div>
-
-    <div class="project-status">
-        2026
-    </div>
-
-    <p style="color: #444;
-              line-height: 1.6;
-              font-size: 0.98rem;
-              margin: 0;">
-        Invited to speak during departmental TA training for incoming
-        mathematics graduate students on
-        <strong>building rapport with students in the classroom</strong>.
-        Shared practical strategies for creating a welcoming classroom
-        environment, encouraging student participation, and developing
-        productive instructor–student relationships.
-    </p>
 
 </div>
 
-        <!-- =========================================================
-             STUDENT OUTREACH & MENTORING
-        ========================================================== -->
-        <h3 class="home-section-title">
-            Student Outreach &amp; Mentoring
-        </h3>
+       <!-- Teaching & Professional Development -->
+<h3 class="home-section-title">
+    Teaching &amp; Professional Development
+</h3>
 
-        <div class="project-card">
-            <h4>Undergraduate Research Mentor</h4>
-            <div class="project-authors">Brigham Young University Mathematics</div>
-            <div><span class="project-status">2026–Present</span></div>
-            <p style="color: #444; line-height: 1.6; font-size: 0.98rem; margin: 0;">
-                Mentor undergraduate students alongside my doctoral supervisor,
-                Jennifer Brooks, in a research project investigating the zeros of
-                complex harmonic polynomials. My role involves developing students'
-                mathematical background, guiding mathematical discussions, and
-                assisting with the organisation and exposition of their research
-                findings.
-            </p>
+<div class="service-feature-list">
+
+    <!-- Graduate TA Training -->
+    <div class="service-feature">
+
+        <h4>
+            Building Rapport with Students in the Classroom
+        </h4>
+
+        <div class="service-feature-meta">
+            <span>Invited Speaker</span>
+            <span>Graduate TA Training</span>
+            <span>2026</span>
         </div>
 
-        <!-- Graduate School Panels -->
-        <div class="project-card">
+        <p>
+            Invited to speak during departmental TA training
+            for incoming mathematics graduate students at
+            Brigham Young University. Shared practical strategies
+            for creating a welcoming classroom environment,
+            encouraging student participation, and developing
+            productive instructor–student relationships.
+        </p>
 
-            <h4>Graduate School Panelist</h4>
+    </div>
 
-            <div class="project-authors">
-                Brigham Young University Mathematics
-            </div>
+    <!-- Academic Website Workshop -->
+    <div class="service-feature">
 
-            <div class="project-status">
-                2025–Present
-            </div>
+        <h4>Building an Academic Website</h4>
 
-            <p style="color: #444;
-                      line-height: 1.6;
-                      font-size: 0.98rem;
-                      margin: 0;">
-               Serve as an invited panelist for graduate-school information sessions for undergraduate mathematics students, sharing experiences and answering questions about preparing for and applying to graduate school, choosing programs, research, teaching, and graduate student life.
-            </p>
-
+        <div class="service-feature-meta">
+            <span>Workshop Organizer</span>
+            <span>Graduate Professional Development</span>
         </div>
 
+        <p>
+            Organized a professional development workshop
+            for mathematics graduate students at Brigham
+            Young University, helping them develop an academic
+            online presence and showcase their research,
+            teaching, and academic work.
+        </p>
 
-        <!-- Mathematics Support Sessions -->
-        <div class="project-card">
+    </div>
 
-            <h4>Mathematics Support Sessions</h4>
+</div>
 
-            <div class="project-authors">
-                University of the Sunshine Coast
-            </div>
+        <!-- Student Outreach & Mentoring -->
+<h3 class="home-section-title">
+    Student Outreach &amp; Mentoring
+</h3>
 
-            <div class="project-status">
-                2023
-            </div>
+<div class="service-outreach-grid">
 
-            <p style="color: #444;
-                      line-height: 1.6;
-                      font-size: 0.98rem;
-                      margin: 0;">
-                Created and facilitated supplementary support sessions for
-                first-year mathematics students with varying levels of
-                preparation, helping students strengthen foundational skills,
-                develop effective problem-solving strategies, and build
-                confidence in engaging with university mathematics.
-            </p>
+    <!-- Undergraduate Research Mentoring -->
+    <div class="service-card">
 
+        <h4>Undergraduate Research Mentor</h4>
+
+        <div class="service-institution">
+            Brigham Young University
         </div>
 
+        <span class="service-date">2026–Present</span>
+
+        <p>
+            Mentor undergraduate students alongside my doctoral
+            supervisor, Jennifer Brooks, in a research project
+            investigating the zeros of complex harmonic polynomials.
+            My role involves developing students' mathematical
+            background, guiding mathematical discussions, and
+            assisting with the organization and exposition of
+            their research findings.
+        </p>
+
+    </div>
+
+    <!-- Graduate School Panels -->
+    <div class="service-card">
+
+        <h4>Graduate School Panelist</h4>
+
+        <div class="service-institution">
+            Brigham Young University
+        </div>
+
+        <span class="service-date">2025–Present</span>
+
+        <p>
+            Serve as an invited panelist for graduate-school
+            information sessions for undergraduate mathematics
+            students, sharing experiences and answering questions
+            about preparing for and applying to graduate school,
+            choosing programs, research, teaching, and graduate
+            student life.
+        </p>
+
+    </div>
+
+    <!-- Mathematics Support Sessions -->
+    <div class="service-card">
+
+        <h4>Mathematics Support Sessions</h4>
+
+        <div class="service-institution">
+            University of the Sunshine Coast
+        </div>
+
+        <span class="service-date">2023</span>
+
+        <p>
+            Created and facilitated supplementary support sessions
+            for first-year mathematics students with varying levels
+            of preparation, helping students strengthen foundational
+            skills, develop effective problem-solving strategies,
+            and build confidence in engaging with university
+            mathematics.
+        </p>
+
+    </div>
+
+</div>
 
         <!-- =========================================================
              PROFESSIONAL SERVICE
