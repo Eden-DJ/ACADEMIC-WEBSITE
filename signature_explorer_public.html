@@ -108,7 +108,7 @@ a{color:#376e6c}a:hover{text-decoration:none}
     const maxA=Math.max(...points.map(v=>v[0]))+(extend.checked?10:2);
     const maxB=Math.max(...points.map(v=>v[1]))+(extend.checked?10:2);
     const spanA=maxA+.7,spanB=maxB+.7;
-    const scale=Math.min((width-left-right)/spanA,500/spanB);
+    const scale=Math.min((width-left-right)/spanA,350/spanB);
     const chartW=spanA*scale,chartH=spanB*scale,marginLeft=left+Math.max(0,(width-left-right-chartW)/2);
     const height=top+chartH+bottom;
     const x=a=>marginLeft+(a+.35)*scale, y=b=>top+chartH-(b+.35)*scale;
@@ -128,7 +128,17 @@ a{color:#376e6c}a:hover{text-decoration:none}
     for(let a=0;a<=maxA;a+=step)add('text',{x:x(a),y:top+chartH+17,'text-anchor':'middle'},a);
     for(let b=0;b<=maxB;b+=step)add('text',{x:marginLeft-9,y:y(b)+4,'text-anchor':'end'},b);
     add('text',{x:marginLeft+chartW/2,y:height-9,'text-anchor':'middle',class:'axis-title','data-axis':'x'},'Positive coefficients (a)');
-    add('text',{x:17,y:top+chartH/2,transform:'rotate(-90 17 '+(top+chartH/2)+')','text-anchor':'middle',class:'axis-title','data-axis':'y'},'Negative coefficients (b)');
+    const yTitleX = marginLeft - 40;
+
+add('text',{
+    x: yTitleX,
+    y: top + chartH / 2,
+    transform: 'rotate(-90 ' + yTitleX + ' ' + (top + chartH / 2) + ')',
+    'text-anchor': 'middle',
+    class: 'axis-title',
+    'data-axis': 'y'
+}, 'Negative coefficients (b)');
+    
     if(dots.checked)points.forEach(([a,b])=>add('circle',{cx:x(a),cy:y(b),r:Math.min(4.2,scale*.27),class:'se-point'},undefined,layer));
     if(canonical.checked){
       const cx=x(r+2),cy=y(0),sz=Math.min(7,scale*.4);
