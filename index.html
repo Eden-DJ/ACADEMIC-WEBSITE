@@ -1619,15 +1619,19 @@ nav button.active {
         overflow-y: auto;
         text-align: left;
         padding: 12px 0;
-        visibility: hidden;
-        opacity: 0;
-        transition: opacity 0.2s ease;
+        visibility: visible;
+opacity: 1;
     }
 
     .section-sidebar.visible {
         visibility: visible;
         opacity: 1;
     }
+    /* Hide horizontal navigation when sidebar is available */
+
+.has-section-sidebar .section-jump {
+    display: none;
+}
 
     .sidebar-label {
         font-size: 0.75rem;
@@ -4299,12 +4303,7 @@ function createStickySidebars() {
                 (offset + 24) + 'px'
             );
 
-            // Show once the original navigation has been passed
-
-            sidebar.classList.toggle(
-                'visible',
-                menu.getBoundingClientRect().bottom <= offset + 20
-            );
+        
 
             let current = 0;
 
