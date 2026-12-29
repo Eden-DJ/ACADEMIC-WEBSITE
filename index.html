@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eden Danielsen-Jensen | BYU Mathematics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#002E5D">
+    <meta name="theme-color" content="#14263D">
     <!-- MathJax -->
     <script>
         window.MathJax = {
@@ -21,18 +25,27 @@
     </script>
     <style>
     :root {
-        --byu-navy: #002E5D;
-        --outback-gold: #FFB81C; /* Australian Gold */
-        --coastal-teal: #008080;
-        --white: #ffffff;
-    }
+    --byu-navy: #14263D;
+    --slate-blue: #34536B;
+    --outback-gold: #548B89;
+    --coastal-teal: #376E6C;
+    --light-teal: #A9D5D0;
+    --ivory: #F6F5F1;
+    --charcoal: #263238;
+    --white: #FFFFFF;
+}
     body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        margin: 0;
-        text-align: center;
-        color: #333;
-        background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%);
-    }
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    margin: 0;
+    text-align: center;
+    color: var(--charcoal);
+    background: linear-gradient(
+        180deg,
+        #FFFFFF 0%,
+        var(--ivory) 100%
+    );
+}
     
     /* Tab Page Visibility Fix */
     .page {
@@ -561,6 +574,94 @@
         margin: 0 auto 25px;
     }
 }
+        /* Typography */
+h1, h2, h3, h4 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+}
+
+h1 {
+    color: var(--byu-navy);
+    font-weight: 700;
+}
+
+button, input, select, textarea {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Navigation accents */
+nav button:hover {
+    color: var(--light-teal);
+}
+
+nav button.active {
+    color: var(--light-teal);
+    border-bottom: 3px solid var(--light-teal);
+}
+
+/* Homepage colours */
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        var(--byu-navy),
+        var(--slate-blue)
+    );
+}
+
+.hero-text h2 {
+    color: var(--light-teal);
+}
+
+/* Section headings */
+.home-section-title {
+    border-bottom-color: #DCE5E3;
+}
+
+/* Card accents */
+.feature-card,
+.figure-card,
+.carousel-container {
+    border-top-color: var(--outback-gold);
+}
+
+.project-card {
+    border-left-color: var(--outback-gold);
+}
+
+/* Research tags */
+.tag {
+    background-color: #EDF4F2;
+    border-color: #D3E3DF;
+    color: var(--coastal-teal);
+}
+
+.tag:hover {
+    background-color: var(--coastal-teal);
+    border-color: var(--coastal-teal);
+    color: var(--white);
+}
+
+/* Publication status labels */
+.project-status {
+    background-color: #E7F0ED;
+    color: var(--coastal-teal);
+}
+
+/* Resource links */
+.btn-link:hover {
+    color: var(--coastal-teal);
+}
+
+/* Carousel controls */
+.carousel-btn {
+    background-color: rgba(20, 38, 61, 0.85);
+}
+
+.carousel-btn:hover {
+    background-color: var(--light-teal);
+    color: var(--byu-navy);
+}
     </style>
 </head>
 <body>
@@ -587,7 +688,8 @@
             <div class="hero-text">
                 <h2>Hi, I'm Eden Danielsen-Jensen.</h2>
 
-                <p style="font-style: italic; color: #EFD27A; margin-top: -10px; margin-bottom: 18px;">
+                <p style="font-style: italic; color: var(--light-teal);
+          margin-top: -10px; margin-bottom: 18px;">
     I usually go by <strong>Eden DJ</strong>.
 </p>
                 <p>
