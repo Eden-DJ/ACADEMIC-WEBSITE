@@ -1120,23 +1120,179 @@ nav button.active {
     }
 
 }
+
+        .hero-text .hero-subtitle {
+    color: var(--light-teal);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: -8px;
+    margin-bottom: 25px;
+}
+
+        /* =========================================
+   WEBSITE HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    background: var(--byu-navy);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(169, 213, 208, 0.15);
+}
+
+.site-header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Website name */
+
+.site-name {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.site-name button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--white);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.site-name button:hover {
+    color: var(--light-teal);
+}
+
+/* Main navigation */
+
+.site-header nav {
+    background: transparent;
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+}
+
+.site-header nav button {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-transform: none;
+    white-space: nowrap;
+    padding: 15px 12px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.site-header nav button:hover {
+    color: var(--light-teal);
+    border-bottom-color: var(--light-teal);
+}
+
+.site-header nav button.active {
+    color: var(--light-teal);
+    border-bottom: 2px solid var(--light-teal);
+}
+
+
+/* =========================================
+   RESPONSIVE HEADER
+========================================= */
+
+@media (max-width: 950px) {
+
+    .site-header-inner {
+        flex-direction: column;
+        gap: 5px;
+        padding: 15px 15px 0;
+    }
+
+    .site-header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .site-header nav button {
+        padding: 12px 10px;
+        font-size: 0.8rem;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .site-name button {
+        font-size: 1.1rem;
+    }
+
+    .site-header nav button {
+        padding: 10px 7px;
+        font-size: 0.75rem;
+    }
+
+}
     </style>
 </head>
 <body>
 
-<section class="header">
-    <h1>Eden Danielsen-Jensen</h1>
-    <a href="mailto:edendj@math.byu.edu" class="email">edendj@math.byu.edu</a>
-</section>
+<!-- Website Header and Navigation -->
+<header class="site-header">
 
-<nav>
-    <button onclick="showPage('home')" class="active">Home</button>
-    <button onclick="showPage('teaching')">Teaching</button>
-    <button onclick="showPage('research')">Research</button>
-    <button onclick="showPage('service')">Service & Outreach</button>
-    <button onclick="showPage('cv')">CV</button>
-</nav>
+    <div class="site-header-inner">
 
+        <!-- Website Name -->
+        <h1 class="site-name">
+            <button type="button"
+                    onclick="showPage('home')">
+                Eden Danielsen-Jensen
+            </button>
+        </h1>
+
+        <!-- Main Navigation -->
+        <nav aria-label="Main navigation">
+
+            <button onclick="showPage('home')" class="active">
+                Home
+            </button>
+
+            <button onclick="showPage('teaching')">
+                Teaching
+            </button>
+
+            <button onclick="showPage('research')">
+                Research
+            </button>
+
+            <button onclick="showPage('service')">
+                Service &amp; Outreach
+            </button>
+
+            <button onclick="showPage('cv')">
+                CV
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
 <!-- Home Page -->
 <div id="home" class="page active">
 
@@ -1148,13 +1304,11 @@ nav button.active {
             <!-- Academic Introduction -->
             <div class="hero-text">
 
-                <h2>Hi, I'm Eden Danielsen-Jensen.</h2>
+                <h2>Eden Danielsen-Jensen</h2>
 
-                <p style="color: var(--light-teal);
-                          margin-top: -10px;
-                          margin-bottom: 18px;">
-                    I usually go by <strong>Eden DJ</strong>.
-                </p>
+<p class="hero-subtitle">
+    Mathematician · Researcher · Educator
+</p>
 
                 <p>
                     I am a Ph.D. candidate in Mathematics at
@@ -1230,7 +1384,8 @@ nav button.active {
             <div class="about-me-content">
 
                 <p>
-                    I grew up in Queensland, Australia before moving
+                    Hi, I'm Eden Danielsen-Jensen, though I usually go by
+    <strong>Eden DJ</strong>! I grew up in Queensland, Australia before moving
                     to the United States to pursue graduate studies
                     at BYU, where I enjoy finding ways to communicate
                     complex ideas through clear explanations,
@@ -2980,28 +3135,90 @@ nav button.active {
 </div>
 
 <script>
-    function showPage(pageId) {
-        // Hide all pages and remove active styling from nav buttons
-        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    function showPage(pageId, updateURL = true) {
 
-        // Show the target page
-        const targetPage = document.getElementById(pageId);
-        if (targetPage) {
-            targetPage.classList.add('active');
-        }
+    const targetPage = document.getElementById(pageId);
 
-        // Highlight the clicked navigation button
-        const activeBtn = Array.from(document.querySelectorAll('nav button')).find(
-            btn => btn.getAttribute('onclick')?.includes(`'${pageId}'`)
-        );
-        if (activeBtn) {
-            activeBtn.classList.add('active');
-        }
-
-        window.scrollTo(0, 0);
+    if (!targetPage || !targetPage.classList.contains('page')) {
+        return;
     }
 
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Remove active navigation styling
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
+    });
+
+    // Display the selected page
+    targetPage.classList.add('active');
+
+    // Highlight the corresponding navigation button
+    const activeBtn = Array.from(
+        document.querySelectorAll('nav button')
+    ).find(btn =>
+        btn.getAttribute('onclick')?.includes(`'${pageId}'`)
+    );
+
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.setAttribute('aria-current', 'page');
+    }
+
+    // Update the browser URL
+    if (updateURL) {
+
+        const newHash = pageId === 'home'
+            ? ''
+            : '#' + pageId;
+
+        if (window.location.hash !== newHash) {
+
+            const newURL = window.location.pathname
+                + window.location.search
+                + newHash;
+
+            history.pushState(null, '', newURL);
+        }
+    }
+
+    // Scroll to the top
+    window.scrollTo(0, 0);
+}
+
+
+// Display the page specified in the URL
+function loadPageFromURL() {
+
+    const pageId = window.location.hash.substring(1) || 'home';
+
+    const validPages = [
+        'home',
+        'teaching',
+        'research',
+        'service',
+        'cv'
+    ];
+
+    showPage(
+        validPages.includes(pageId) ? pageId : 'home',
+        false
+    );
+}
+
+
+// Support direct links and browser navigation
+window.addEventListener('popstate', loadPageFromURL);
+window.addEventListener('hashchange', loadPageFromURL);
+
+// Load the correct page when the website opens
+loadPageFromURL();
+
+    
     // Modal Popup Function supporting both PDFs and Images
     function openModal(fileUrl, isImage = false) {
         const iframe = document.getElementById('modalIframe');
