@@ -114,7 +114,8 @@ a{color:#376e6c}a:hover{text-decoration:none}
     const x=a=>marginLeft+(a+.35)*scale, y=b=>top+chartH-(b+.35)*scale;
     geometry={x,y,scale,maxA,maxB,points,p,r,marginLeft,chartW,chartH,top,height};
     svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('height',height);
-    count.textContent='Γ('+p+', 2) · r = '+r+' · '+points.length+' selected computational signatures';
+    count.textContent = 'Showing ' + points.length
+    + ' computational signatures for Γ(' + p + ', 2).';
     const rect=add('rect',{x:marginLeft,y:top,width:chartW,height:chartH,fill:'var(--background)',stroke:'var(--border)','data-chart-frame':''});
     const defs=add('defs',{}),cp=add('clipPath',{id:'se-clip'},undefined,defs);add('rect',{x:marginLeft,y:top,width:chartW,height:chartH},undefined,cp);
     const layer=add('g',{'clip-path':'url(#se-clip)'});
