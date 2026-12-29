@@ -1583,6 +1583,104 @@ nav button.active {
 
 }
 
+        /* =========================================
+   STICKY SECTION SIDEBAR
+========================================= */
+
+.section-sidebar {
+    display: none;
+}
+
+@media (min-width: 1300px) {
+
+    .page.has-section-sidebar.active {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1040px);
+        gap: 32px;
+        max-width: 1252px;
+        margin: 0 auto;
+        padding: 0 24px;
+        align-items: start;
+    }
+
+    .has-section-sidebar > .container {
+        width: 100%;
+        max-width: 1040px;
+        box-sizing: border-box;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .section-sidebar {
+        display: block;
+        position: sticky;
+        top: var(--sidebar-top, 90px);
+        max-height: calc(100vh - var(--sidebar-top, 90px) - 20px);
+        overflow-y: auto;
+        text-align: left;
+        padding: 12px 0;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .section-sidebar.visible {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .sidebar-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--byu-navy);
+        margin-bottom: 12px;
+    }
+
+    .sidebar-link {
+        display: block;
+        width: 100%;
+        font: inherit;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        text-align: left;
+        color: #56666C;
+        background: transparent;
+        border: none;
+        border-left: 2px solid #DCE5E3;
+        padding: 7px 10px;
+        cursor: pointer;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.current {
+        color: var(--coastal-teal);
+        border-left-color: var(--outback-gold);
+        background: #EAF2EF;
+    }
+
+    .sidebar-link.current {
+        font-weight: 600;
+    }
+
+    .sidebar-top {
+        display: block;
+        font: inherit;
+        font-size: 0.75rem;
+        color: var(--coastal-teal);
+        background: none;
+        border: none;
+        padding: 0;
+        margin-top: 18px;
+        cursor: pointer;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-sidebar {
+        transition: none;
+    }
+}
 
 
 
@@ -4087,6 +4185,189 @@ createSectionNavigation();
 
 </script>
 
+
+    <script>
+/* =========================================
+   AUTOMATIC STICKY SIDEBAR
+========================================= */
+
+function createStickySidebars() {
+
+    const sidebars = [];
+
+    function headerHeight() {
+        return document.querySelector('.site-header')?.offsetHeight || 0;
+    }
+
+    function scrollToPosition(top) {
+        window.scrollTo({
+            top: Math.max(0, top),
+            behavior: window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 'auto' : 'smooth'
+        });
+    }
+
+    // Generate sidebars for the three main content pages
+
+    ['teaching', 'research', 'service'].forEach(id => {
+
+        const page = document.getElementById(id);
+        const container = page?.querySelector('.container');
+        const menu = container?.querySelector('.section-jump');
+
+        if (!menu || page.querySelector('.section-sidebar')) return;
+
+        const headings = Array.from(
+            container.querySelectorAll(':scope > h3')
+        );
+
+        const sidebar = document.createElement('aside');
+        sidebar.className = 'section-sidebar';
+        sidebar.setAttribute('aria-label', 'On this page');
+
+        const label = document.createElement('div');
+        label.className = 'sidebar-label';
+        label.textContent = 'On this page';
+
+        sidebar.appendChild(label);
+
+        // Create a link for each section heading
+
+        const buttons = headings.map(heading => {
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'sidebar-link';
+            button.textContent = heading.textContent.trim();
+
+            button.addEventListener('click', () => {
+
+                scrollToPosition(
+                    heading.getBoundingClientRect().top
+                    + window.scrollY
+                    - headerHeight()
+                    - 20
+                );
+
+            });
+
+            sidebar.appendChild(button);
+
+            return button;
+
+        });
+
+        // Back to Top link
+
+        const top = document.createElement('button');
+
+        top.type = 'button';
+        top.className = 'sidebar-top';
+        top.textContent = '↑ Back to Top';
+
+        top.addEventListener('click', () => scrollToPosition(0));
+
+        sidebar.appendChild(top);
+
+        page.classList.add('has-section-sidebar');
+        page.insertBefore(sidebar, container);
+
+        sidebars.push({
+            page,
+            menu,
+            sidebar,
+            headings,
+            buttons
+        });
+
+    });
+
+    // Update sidebar visibility and active section
+
+    function updateSidebars() {
+
+        const offset = headerHeight();
+
+        sidebars.forEach(({ page, menu, sidebar, headings, buttons }) => {
+
+            if (!page.classList.contains('active')) return;
+
+            sidebar.style.setProperty(
+                '--sidebar-top',
+                (offset + 24) + 'px'
+            );
+
+            // Show once the original navigation has been passed
+
+            sidebar.classList.toggle(
+                'visible',
+                menu.getBoundingClientRect().bottom <= offset + 20
+            );
+
+            let current = 0;
+
+            headings.forEach((heading, index) => {
+
+                if (heading.getBoundingClientRect().top <= offset + 60) {
+                    current = index;
+                }
+
+            });
+
+            // Highlight the final section at the bottom of the page
+
+            if (
+                window.scrollY + window.innerHeight >=
+                document.documentElement.scrollHeight - 10
+            ) {
+                current = headings.length - 1;
+            }
+
+            buttons.forEach((button, index) => {
+
+                button.classList.toggle('current', index === current);
+
+                if (index === current) {
+                    button.setAttribute('aria-current', 'location');
+                } else {
+                    button.removeAttribute('aria-current');
+                }
+
+            });
+
+        });
+
+    }
+
+    window.addEventListener('scroll', updateSidebars, {
+        passive: true
+    });
+
+    window.addEventListener('resize', updateSidebars);
+
+    // Update when switching between website pages
+
+    const observer = new MutationObserver(updateSidebars);
+
+    sidebars.forEach(({ page }) => {
+        observer.observe(page, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    });
+
+    updateSidebars();
+
+}
+
+createStickySidebars();
+
+</script>
+
+
+    
     
 </body>
 </html>
